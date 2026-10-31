@@ -5,10 +5,10 @@
 #include <string>
 
 std::string get_token(uint64_t il2cpp) {
-    uint64_t typeinfo = memory_utils::read<uint64_t>(il2cpp + 9886336);
+    uint64_t typeinfo = memory_utils::read<uint64_t>(il2cpp + 0xABD068);
     if (!typeinfo) return "";
 
-    uint64_t staticfields = memory_utils::read<uint64_t>(typeinfo + 0x40);   
+    uint64_t staticfields = memory_utils::read<uint64_t>(typeinfo + 0xF8);   
     if (!staticfields) return "";
 
     uint64_t authmanager = memory_utils::read<uint64_t>(staticfields + 0x0);
