@@ -1,0 +1,30 @@
+name: Build token
+
+on:
+  workflow_dispatch:  # ручной запуск из вкладки Actions
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Build token (x86_64, android-23)
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Android NDK
+        uses: android-actions/setup-ndk@v2
+        with:
+          ndk-version: r26d
+
+      - name: Build with ndk-build
+        run: |
+          ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=./Android.mk
+
+      - name: Upload token binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: token-x86_64
+          path: libs/x86_64/token
+          retention-days: 7
