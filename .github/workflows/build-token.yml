@@ -13,23 +13,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Find preinstalled NDK
-        id: ndk
-        run: |
-          # На ubuntu-latest NDK обычно в /opt/hostedtoolcache/android-ndk/
-          NDK_PATH=$(find /opt/hostedtoolcache/android-ndk -maxdepth 2 -name "ndk-build" -type f 2>/dev/null | head -1 | xargs dirname)
-          if [ -z "$NDK_PATH" ]; then
-            echo "NDK не найден в стандартных путях" >&2
-            find /opt -name "ndk-build" -type f 2>/dev/null | head -5
-            exit 1
-          fi
-          echo "ndk_path=$NDK_PATH" >> $GITHUB_OUTPUT
-          echo "Found NDK at: $NDK_PATH"
+      - name: Setup Android SDK + NDK
+        uses: android-actions/setup-android@v3
+        with:
+          ndk-version: r26d
+          cache: false
 
       - name: Build with ndk-build
-        env:
-          NDK_ROOT: ${{ steps.ndk.outputs.ndk_path }}
-          PATH: ${{ steps.ndk.outputs.ndk_path }}:${{ env.PATH }}
         run: |
           ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=./Android.mk
 
